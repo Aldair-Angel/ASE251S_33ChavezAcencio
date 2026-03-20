@@ -1,0 +1,6 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto de perfil temporal">
+  <rect width="320" height="320" rx="160" fill="#DDEAF7"/>
+  <circle cx="160" cy="132" r="62" fill="#A4C7E8"/>
+  <path d="M62 284C70 230 111 198 160 198C209 198 250 230 258 284" fill="#A4C7E8"/>
+  <text x="160" y="170" text-anchor="middle" fill="#234265" font-size="52" font-family="Segoe UI, Tahoma, Geneva, Verdana, sans-serif" font-weight="700">YO</text>
+</svg>

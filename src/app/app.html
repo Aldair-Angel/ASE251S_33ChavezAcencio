@@ -1,0 +1,126 @@
+<main class="page" [class.dark-mode]="isDarkMode()">
+  <section class="profile-card" aria-labelledby="card-title">
+    <header class="hero">
+      <img
+        ngSrc="images/miFoto.jpg"
+        width="160"
+        height="160"
+        priority
+        class="avatar"
+        [alt]="'Foto de perfil de ' + personalData().fullName"
+      />
+
+      <div class="identity">
+        <p class="eyebrow">Tarjeta profesional</p>
+        <h1 id="card-title">{{ personalData().fullName }}</h1>
+        <p class="role">{{ personalData().career }} - {{ personalData().semester }}</p>
+      </div>
+    </header>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="toggleMode()">
+        {{ isDarkMode() ? 'Modo claro' : 'Modo oscuro' }}
+      </button>
+      <button type="button" class="btn" (click)="toggleExtraInfo()">
+        {{ showExtraInfo() ? 'Ocultar info adicional' : 'Mostrar info adicional' }}
+      </button>
+      <button type="button" class="btn" (click)="rotatePhrase()">
+        Cambiar frase profesional
+      </button>
+    </div>
+
+    <p class="highlight-phrase">{{ professionalPhrase() }}</p>
+
+    <div class="separator" role="separator" aria-label="Separador"></div>
+
+    <section class="section">
+      <h2>Datos personales</h2>
+      <dl class="details" aria-label="Datos personales y contacto">
+        <div class="detail-item">
+          <dt>Carrera o curso</dt>
+          <dd>{{ personalData().career }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Semestre actual</dt>
+          <dd>{{ personalData().semester }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Edad</dt>
+          <dd>{{ personalData().age ?? 'No especificada' }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Correo electronico</dt>
+          <dd>{{ personalData().email }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Telefono</dt>
+          <dd>{{ personalData().phone }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Ciudad o pais</dt>
+          <dd>{{ personalData().city }}, {{ personalData().country }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>GitHub</dt>
+          <dd>
+            <a [href]="personalData().github" target="_blank" rel="noopener noreferrer">
+              {{ personalData().github }}
+            </a>
+          </dd>
+        </div>
+        <div class="detail-item">
+          <dt>LinkedIn</dt>
+          <dd>
+            <a [href]="personalData().linkedin" target="_blank" rel="noopener noreferrer">
+              {{ personalData().linkedin }}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <h2>Sobre mi</h2>
+      <p class="about">{{ personalData().about }}</p>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <ul class="skills-list" aria-label="Habilidades tecnicas">
+        <li *ngFor="let skill of skills(); trackBy: trackByValue">{{ skill }}</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Formacion academica</h2>
+      <p><strong>Carrera:</strong> {{ education().degree }}</p>
+      <p><strong>Institucion:</strong> {{ education().institution }}</p>
+      <p><strong>Cursos y certificaciones:</strong></p>
+      <ul class="cert-list">
+        <li *ngFor="let cert of education().certifications; trackBy: trackByValue">{{ cert }}</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Proyectos o experiencia</h2>
+      <article class="project-card">
+        <h3>{{ project().name }}</h3>
+        <p>{{ project().description }}</p>
+        <p><strong>Tecnologias:</strong></p>
+        <ul class="tech-list">
+          <li *ngFor="let tech of project().technologies; trackBy: trackByValue">{{ tech }}</li>
+        </ul>
+      </article>
+    </section>
+
+    @if (showExtraInfo()) {
+      <section class="section extra-info" aria-live="polite">
+        <h2>Informacion adicional</h2>
+        <p>
+          Actualmente busco oportunidades para participar en proyectos de desarrollo full stack
+          orientados a educacion y gestion empresarial.
+        </p>
+      </section>
+    }
+  </section>
+</main>
